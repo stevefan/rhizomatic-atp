@@ -1,0 +1,16 @@
+services:
+  commons-mcp:
+    build:
+      context: ../..
+      dockerfile: deploy/commons-mcp/Dockerfile
+    container_name: rhizomatic-commons-mcp
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3100:3100"
+    env_file:
+      - /etc/rhizomatic/commons-mcp.env
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

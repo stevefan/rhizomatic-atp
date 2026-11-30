@@ -13,6 +13,8 @@
     "rehearse": "tsx apps/almanac/rehearse.ts",
     "stage": "tsx apps/almanac/stage.ts",
     "stage:report": "tsx apps/almanac/stage-report.ts",
+    "commons": "tsx apps/commons/cli.ts",
+    "commons:mcp": "tsx apps/commons/mcp.ts",
     "test:rehearsal": "vitest run test/rehearsal.test.ts"
   },
   "dependencies": {

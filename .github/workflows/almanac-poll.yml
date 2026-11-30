@@ -1,0 +1,93 @@
+name: Poll Almanac PDS Sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      extra_sources:
+        description: Optional extra PDS URLs (space or newline separated, e.g. Myk's PDS)
+        required: false
+        default: ""
+        type: string
+      alias_trust:
+        description: Optional trusted alias author DIDs (space or newline separated)
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Poll PDS sources and build Almanac views
+        env:
+          PRIMARY_SOURCE: ${{ secrets.ATP_PDS_URL }}
+          EXTRA_SOURCES: ${{ inputs.extra_sources }}
+          ALIAS_TRUST: ${{ inputs.alias_trust }}
+        run: |
+          args=()
+          if [ -n "$PRIMARY_SOURCE" ]; then
+            args+=(--source "$PRIMARY_SOURCE")
+          fi
+          for url in $EXTRA_SOURCES; do
+            args+=(--source "$url")
+          done
+          for did in $ALIAS_TRUST; do
+            args+=(--alias-trust "$did")
+          done
+          if [ "${#args[@]}" -eq 0 ]; then
+            echo "No PDS sources provided (set ATP_PDS_URL secret or extra_sources input)." >&2
+            exit 1
+          fi
+
+          npm run --silent poll -- "${args[@]}" > "$RUNNER_TEMP/views.tsv" 2> "$RUNNER_TEMP/poll.err" || status=$?
+          status=${status:-0}
+
+          {
+            echo "## Almanac Poll Results"
+            echo ""
+            if [ -s "$RUNNER_TEMP/views.tsv" ]; then
+              echo '```tsv'
+              cat "$RUNNER_TEMP/views.tsv"
+              echo '```'
+            else
+              echo "_No view records produced (no claims published yet)._"
+            fi
+            if [ -s "$RUNNER_TEMP/poll.err" ]; then
+              echo ""
+              echo "### Diagnostics"
+              echo '```text'
+              cat "$RUNNER_TEMP/poll.err"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          cat "$RUNNER_TEMP/views.tsv"
+          if [ -s "$RUNNER_TEMP/poll.err" ]; then
+            cat "$RUNNER_TEMP/poll.err" >&2
+          fi
+          exit "$status"
+
+      - name: Upload views artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: almanac-views
+          path: |
+            ${{ runner.temp }}/views.tsv
+            ${{ runner.temp }}/poll.err
+          if-no-files-found: ignore

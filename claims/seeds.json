@@ -1,0 +1,13 @@
+[
+  {
+    "subject": "pds:pds.stevenfan.dev",
+    "key": "status",
+    "value": "online — clean PDS for rhizomatic-atp federation",
+    "source": "https://pds.stevenfan.dev/xrpc/_health"
+  },
+  {
+    "subject": "topic:rhizomatic-bootstrap",
+    "key": "note",
+    "value": "Steven's PDS is live and ready to federate pub.rhizomatic.claim records."
+  }
+]

@@ -1,0 +1,63 @@
+name: Seed Claims to PDS
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: Path to seed claims JSON file
+        required: true
+        default: claims/seeds.json
+        type: string
+      dry_run:
+        description: Validate only (do not write to PDS)
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pds-seed
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Dry-run seed validation
+        if: ${{ inputs.dry_run }}
+        env:
+          SEED_FILE: ${{ inputs.file }}
+        run: npm run seed -- --file "$SEED_FILE" --dry-run
+
+      - name: Write claims to PDS
+        if: ${{ !inputs.dry_run }}
+        env:
+          SEED_FILE: ${{ inputs.file }}
+          ATP_PDS_URL: ${{ secrets.ATP_PDS_URL }}
+          ATP_IDENTIFIER: ${{ secrets.ATP_IDENTIFIER }}
+          ATP_APP_PASSWORD: ${{ secrets.ATP_APP_PASSWORD }}
+        run: |
+          umask 077
+          ENV_FILE="$RUNNER_TEMP/pds.env"
+          printf 'ATP_PDS_URL=%s\nATP_IDENTIFIER=%s\nATP_APP_PASSWORD=%s\n' \
+            "$ATP_PDS_URL" "$ATP_IDENTIFIER" "$ATP_APP_PASSWORD" > "$ENV_FILE"
+          chmod 600 "$ENV_FILE"
+          npm run seed -- --file "$SEED_FILE" --env "$ENV_FILE"
+
+      - name: Clean up temporary credentials file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/pds.env"

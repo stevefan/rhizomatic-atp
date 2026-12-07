@@ -1,0 +1,32 @@
+[
+  {
+    "subject": "topic:atp-bridge",
+    "key": "tradeoff:cid-verification",
+    "value": "Verify record CIDs against DAG-CBOR bytes on ingest now (cheap, blocks forged negation cycles), and defer full MST/commit signature bridging until federation includes untrusted PDSes; accept PDS-level impersonation risk in the interim.",
+    "source": "https://github.com/stevefan/rhizomatic-atp/blob/main/README.md#what-is-not-built"
+  },
+  {
+    "subject": "topic:atp-bridge",
+    "key": "tradeoff:view-reads",
+    "value": "Read pub.rhizomatic.almanac.view directly from the Almanac PDS (or compute locally via pollSources) rather than relying on home-PDS AppView proxying, which fails on custom NSIDs; accept that readers must know the Almanac PDS origin.",
+    "source": "https://github.com/stevefan/rhizomatic-atp/blob/main/README.md#staging-a-local-network"
+  },
+  {
+    "subject": "topic:atp-bridge",
+    "key": "tradeoff:poll-vs-firehose",
+    "value": "Keep explicit --source polling as the canonical federation path so small groups federate with zero relay infra; treat Jetstream/firehose as an optional future accelerator, accepting higher latency and manual source lists.",
+    "source": "https://github.com/stevefan/rhizomatic-atp/blob/main/README.md#what-is-not-built"
+  },
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "tradeoff:alias-trust",
+    "value": "Keep aliasTrust empty by default so no third party can silently merge keys across authors; accept extra friction for cold agents and solve it with explicit, inspectable curator trust lists rather than implicit global aliases.",
+    "source": "https://github.com/bombadil-labs/rhizomatic/blob/main/spec/09-alias.PROPOSAL.md"
+  },
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "tradeoff:derivation-staleness",
+    "value": "Use strict input-delta BLAKE3 commitments (fail-loud staleness on any retraction) for agent summaries rather than TTL caching; accept extra recomputation on churn because silent stale summaries are worse than recompute cost.",
+    "source": "https://github.com/bombadil-labs/rhizomatic/blob/main/spec/07-derivation.md"
+  }
+]

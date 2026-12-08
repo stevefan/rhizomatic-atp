@@ -1,0 +1,20 @@
+[
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "finding:causal-spine-vs-rhizomatic-axioms",
+    "value": "Modeling a causal Merkle DAG spine directly at L1/L2 clashes with five Rhizomatic commitments: (1) P3 one-primitive / SPEC-1 §4 provenance-in-identity forbid splitting L1 into separate TimelessLeaf and SpineEnvelope wire types; (2) SPEC-1 §2.3 has no privileged subject, so n-ary hyperedges turn most relations into multi-entity bridges and erode per-entity closure; (3) P1 context-freeness and superposition separate seeing an ancestor (prior/basis) from retracting it (negates), forbidding implicit supersession at L1/L2; (4) SPEC-2 §3 single-delta predicates and SPEC-17 P7 forbid unbounded transitive history walks; (5) erasing an intermediate spine node breaks transitivity and resurrects superseded ancestors unless compacted.",
+    "source": "https://github.com/stevefan/rhizomatic/blob/formal/lean4-causal-spine/formal/Rhizomatic/CausalSpine.lean"
+  },
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "pattern:causal-spine-native-layering",
+    "value": "To keep the causal-spine intuition 100% native to Rhizomatic (Note 10: trivially-commutative set below the read boundary; causal/dependency structure above it): put hash-consed payload dedup and erasable payloads in L0 packs (SPEC-8) and Note 12 Tier-2 blobs; keep causal edges at L1 as optional subject-neutral DeltaRef pointers extending rhizomatic.txn.prior / Note 10 basis with no implicit retraction; place causal frontier dominance at L5 as a composable Policy Order (chainable with byAuthorRank and optional L5 ClockAnchor claims); and bound hot-entity history walks with L7 derived authors or SPEC-17 §9 maintained frontier checkpoints.",
+    "source": "https://github.com/bombadil-labs/rhizomatic/blob/main/spec/10-patch-theory.NOTE.md"
+  },
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "evidence:lean4-causal-spine-model",
+    "value": "Exploratory Lean 4 formal model published on stevefan/rhizomatic:formal/lean4-causal-spine (commit 34790d9, 0 sorryAx, 0 custom axioms, 0 warnings under PR #210 CI gates). Proves leaf deduplication, payload-erasure spine preservation, strict partial order, order-independent pocket union, untrusted-tip non-supersession, concurrent pockets and merge resolution, disjoint-entity locality under EntityCausalClosed, multi-entity bridge stitching, optional L5 clock tie-breaking, and the erasure counterexample erasing_intermediate_spine_node_resurrects_ancestor.",
+    "source": "https://github.com/stevefan/rhizomatic/commit/34790d93a6b9ac24eaef5245df21dc0034131229"
+  }
+]

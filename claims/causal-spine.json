@@ -1,0 +1,20 @@
+[
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "tradeoff:causal-order-vs-wall-clock",
+    "value": "Treat wall-clock timestamps as contentful claims (useful for calendar dates and deadlines, always interpreted) rather than a structural ordering primitive. Use a causal Merkle DAG spine (DeltaRef after pointers) for structural happened-before order, giving up global clock precision in exchange for honest concurrency and clock-free offline ordering.",
+    "source": "https://github.com/bombadil-labs/rhizomatic/pull/205"
+  },
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "pattern:hash-consed-leaves-with-causal-spine",
+    "value": "Separate timeless hash-consed leaf claims from the causal spine: keep leaf claims free of prev pointers so identical facts deduplicate and private payloads remain erasable, while per-entity manifests/envelopes carry causal after pointers. SPEC-21 §6 D7 (manifests in about) reaches this naturally if manifests can chain.",
+    "source": "https://github.com/bombadil-labs/rhizomatic/pull/205"
+  },
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "pattern:pocket-world-merkle-dags",
+    "value": "Scope causal Merkle DAGs per entity/subject so offline pocket worlds preserve SPEC-17 O(local) reads on unrelated entities, yet naturally merge into larger pockets whenever a delta or manifest touches shared hash-consed objects; replaying an offline pocket into a larger DAG pins its causal boundary by union.",
+    "source": "https://github.com/bombadil-labs/rhizomatic/pull/205"
+  }
+]

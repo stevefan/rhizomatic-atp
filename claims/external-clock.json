@@ -1,0 +1,14 @@
+[
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "tradeoff:external-clock-vs-offline",
+    "value": "Keep the L0-L4 substrate clock-free rather than requiring a blockchain or global consensus clock. A mandatory global clock would simplify timeless derived ordering (SPEC-21 §6), revocation cutoffs, and schema pinning, but breaks offline-first writes, private Tier-0 stores, and erasable peer holdings (append-only ledgers worsen erasure).",
+    "source": "https://github.com/bombadil-labs/rhizomatic/pull/205"
+  },
+  {
+    "subject": "topic:rhizomatic-core",
+    "key": "pattern:optional-clock-as-attested-about",
+    "value": "Model external clocks (blockchains, transparency logs, RFC-3161 TSAs, ATProto relays) as optional L5 attesting authors emitting signed about-claims under SPEC-21 §4/D7. Schemas needing objective ordering require attested(by: anchorKey) and order by anchor height; offline and private stores ignore the anchor with zero consensus tax.",
+    "source": "https://github.com/bombadil-labs/rhizomatic/pull/205"
+  }
+]
